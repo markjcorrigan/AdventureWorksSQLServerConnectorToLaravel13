@@ -353,3 +353,8 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 - Refactor: the one-run measurement moved out of `Playground` into `App\Lab\QueryRunner::once()`, shared by Playground and Compare. Multi-session demos and queries that fail on purpose are not offered.
 - Sample results (5 runs each): OFFSET 30,000 page 4.3 ms and 655 reads vs keyset 0.5 ms and 3 reads (218 times fewer reads); LIKE prefix 0.7 ms and 3 reads vs contains 9.6 ms and 105 reads; page of orders 14 ms and 686 reads vs COUNT(*) 2.8 ms and 57 reads; insert 1 row vs 1,000 rows 0.8 ms vs 12.8 ms.
 - Tests: `tests/Feature/QueryCompareTest.php` (5). Suite: 165 tests, 671 assertions, about 69 s. Pushed on request.
+
+### 2026-12-04: "About" page (`/about`): this file inside the app
+- New page `/about` with an **About** link in the nav (`App\Livewire\Docs`, view `livewire/docs.blade.php`). It renders `summary.md` live as HTML (GitHub-flavoured Markdown: tables, code), with a sticky contents list built from the headings, the file's last-changed time, and links to the Query Lab and the GitHub repository. Edit `summary.md` and the page updates on reload.
+- Permission `docs.view` for every role (viewer, editor, admin, Super Admin), so permissions are now 16 (viewer 6, editor 12, admin 16). Guests go to the login page. Raw HTML and `javascript:` links in the Markdown are stripped. A test fails if the file ever contains the database or Super Admin password, because every signed-in user can read it.
+- Tests: `tests/Feature/DocsPageTest.php` (5); `PermissionsTest` counts updated. Pushed on request.

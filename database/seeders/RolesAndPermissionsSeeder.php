@@ -22,7 +22,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 $all[] = "{$e}.{$a}";
             }
         }
-        array_push($all, 'orders.view', 'fullorders.view', 'lab.view');
+        array_push($all, 'orders.view', 'fullorders.view', 'lab.view', 'docs.view');
         foreach ($all as $name) {
             Permission::findOrCreate($name, 'web');
         }

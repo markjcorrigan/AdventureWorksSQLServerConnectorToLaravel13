@@ -3,6 +3,7 @@
 use App\Livewire\Auth;
 use App\Livewire\Categories;
 use App\Livewire\Customers;
+use App\Livewire\Docs;
 use App\Livewire\Full;
 use App\Livewire\Lab;
 use App\Livewire\Orders;
@@ -27,6 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/categories', Categories\Index::class)->middleware('can:categories.view');
     Route::get('/customers', Customers\Index::class)->middleware('can:customers.view');
     Route::get('/orders', Orders\Index::class)->middleware('can:orders.view');
+    Route::get('/about', Docs::class)->middleware('can:docs.view');
     Route::get('/lab', Lab\Playground::class)->middleware('can:lab.view');
     Route::get('/full/orders', Full\Orders::class)->middleware('can:fullorders.view');
 });
