@@ -338,3 +338,11 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 - Findings: trivial plans (`StatementOptmLevel=TRIVIAL`) never carry missing-index suggestions, so the demo query has a GROUP BY to force a full optimization. The plan XML parser now also returns structured `missing_indexes` (used by the plan view too).
 - Permissions (in `scripts/lab-scratch.sql`): creates and fills `lab.IndexDemo`; `GRANT ALTER ON SCHEMA::lab TO laravel_user` (lets it create and drop indexes on lab tables only). VIEW SERVER STATE (already granted for the pool view) is what exposes the DMVs. The DMV list resets when SQL Server restarts.
 - Tests: `tests/Feature/IndexAdvisorTest.php` (4). Suite: 156 tests, 632 assertions, about 59 s.
+
+### 2026-12-04: Query history on `/lab`
+- New collapsible "Query history" panel (`App\Livewire\Lab\History`, model `App\Models\LabRun`, migration `2026_12_04_200000_create_lab_runs_table`, stored in the app SQLite database, not SQL Server). Run `php artisan migrate` after pulling.
+- Records every timed run (once or 10 times: median, min, p95, SQL ms, rows, reads), every estimated or actual plan request (plan cost), and failures. Multi-session demos' plan requests are not recorded. A failure that the query is meant to cause counts as ok ("failed as expected").
+- Panel: filter by kind (all, timed runs, plans, failures) and by query, change versus the previous successful timed run of the same query (red above +20%, green below -20%), who ran it, Re-run button (selects the query and runs it once, which is recorded too), Clear history. Last 40 shown, newest 500 kept.
+- Gotcha: Blade does not treat `@if` glued to a word (`failed@if`) as a directive, which leaves a stray `@endif` and a parse error.
+- Tests: `tests/Feature/QueryHistoryTest.php` (4). Suite: 160 tests, 651 assertions, about 63 s.
+- Pushed to GitHub on request.

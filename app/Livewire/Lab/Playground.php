@@ -5,7 +5,9 @@ namespace App\Livewire\Lab;
 use App\Lab\PlanViewer;
 use App\Lab\QueryCatalog;
 use App\Lab\Scenarios;
+use App\Models\LabRun;
 use App\Services\AdventureWorksConnector;
+use Livewire\Attributes\On;
 use Lab\SqlsrvConnector\ErrorMessages;
 use Livewire\Component;
 use Throwable;
@@ -70,6 +72,7 @@ class Playground extends Component
             'elapsed' => round((microtime(true) - $t0) * 1000),
             'at' => now()->format('H:i:s'),
         ];
+        $this->remember($q, $this->result);
         $this->dispatch('query-ran');
     }
 
@@ -96,6 +99,40 @@ class Playground extends Component
         } catch (Throwable $e) {
             $this->plan = $head + ['error' => ['friendly' => ErrorMessages::friendly($e), 'raw' => $e->getMessage()]];
         }
+        $this->rememberPlan($q, $this->plan);
+        $this->dispatch('query-ran');
+    }
+
+    /** Re-run request coming from the history panel. */
+    #[On('rerun-query')]
+    public function rerun(string $key): void
+    {
+        if (isset(QueryCatalog::all()[$key])) {
+            $this->query = $key;
+            $this->run(app(AdventureWorksConnector::class), 1);
+        }
+    }
+
+    private function remember(array $q, array $r): void
+    {
+        LabRun::record([
+            'query_key' => $r['key'], 'label' => $r['label'], 'connection' => $r['conn'], 'kind' => 'run', 'times' => $r['times'],
+            'ok' => $r['error'] === null || $r['expect_error'], 'median_ms' => $r['median'], 'min_ms' => $r['min'], 'p95_ms' => $r['p95'],
+            'sql_ms' => $r['sql_ms'], 'row_count' => $r['row_count'], 'reads' => $r['reads'],
+            'error' => $r['error'] ? mb_substr($r['error']['friendly'], 0, 500) : null,
+        ]);
+    }
+
+    private function rememberPlan(array $q, array $p): void
+    {
+        if (isset($p['unsupported'])) {
+            return;
+        }
+        LabRun::record([
+            'query_key' => $p['key'], 'label' => $p['label'], 'connection' => $p['conn'], 'kind' => $p['mode'] ?? 'estimated',
+            'ok' => ! isset($p['error']), 'plan_cost' => $p['cost'] ?? null, 'row_count' => $p['result_rows'] ?? null,
+            'error' => isset($p['error']) ? mb_substr($p['error']['friendly'], 0, 500) : null,
+        ]);
     }
 
     private function once($c, array $q, array &$rows, int &$tries): array

@@ -178,6 +178,8 @@ Bindings: {{ json_encode($result['bindings'], JSON_UNESCAPED_UNICODE) }}@endif</
         @endunless
     @endif
 
+    <livewire:lab.history />
+
     <livewire:lab.index-advisor />
 
     <livewire:lab.pool />
