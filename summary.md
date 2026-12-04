@@ -18,6 +18,7 @@ Learning and QA exercise: build, pressure test and quality assure a Laravel-base
 1. Ask for folder access once per session. After approval, work autonomously inside `htdocs`.
 2. Nothing outside `C:\xampp\htdocs` is touched without asking (SQL Server, `php.ini` and Apache config changes are confirmed first).
 3. Update this file at the end of each phase (status table below).
+4. At the end of each phase, after the tests pass and this file is updated, commit and push to `origin main` (repo: `markjcorrigan/AdventureWorksSQLServerConnectorToLaravel13`, public). Run git from `C:\xampp\htdocs\sqlsrv-lab`, not `htdocs`. Before each push check `git status --short` for stray files and that nothing secret is staged (`.env`, passwords, `database/database.sqlite`, `*.jsonl` and `tools/k6/k6.exe` are ignored and must stay so).
 
 ## Environment checklist (known failure points)
 
