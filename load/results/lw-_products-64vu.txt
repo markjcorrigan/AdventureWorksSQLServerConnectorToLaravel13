@@ -1,0 +1,6 @@
+lw /products 64 VU  requests 11156 (367/s)  logins 64  failed 0.00%
+   page GET   avg   201  p95   393  max   997 ms
+   search     avg   120  p95   262  max   867 ms
+   sort       avg   166  p95   349  max   934 ms
+   next page  avg   161  p95   317  max   888 ms
+   login      avg   638  p95   802  max   906 ms

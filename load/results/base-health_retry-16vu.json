@@ -1,0 +1,1 @@
+{"target":"health_retry","vus":16,"duration":"15s","requests":17505,"rps":1166.4,"avg_ms":13.5,"p50_ms":13.3,"p95_ms":14.6,"p99_ms":17.9,"max_ms":53.7,"failed_pct":0}

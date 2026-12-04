@@ -1,0 +1,24 @@
+lw /full/orders 16 VU  requests 7136 (236/s)  logins 16  failed 0.00%
+   page GET   avg    65  p95    90  max   512 ms
+   search     avg    96  p95   143  max   343 ms
+   sort       avg    53  p95    77  max   257 ms
+   next page  avg    52  p95    76  max   245 ms
+   login      avg   264  p95   281  max   281 ms
+lw /full/orders 64 VU  requests 7208 (236/s)  logins 64  failed 0.00%
+   page GET   avg   261  p95   457  max  1223 ms
+   search     avg   400  p95   667  max  1256 ms
+   sort       avg   201  p95   357  max   755 ms
+   next page  avg   194  p95   334  max   787 ms
+   login      avg   715  p95  1010  max  1020 ms
+lw /products 16 VU  requests 11576 (384/s)  logins 16  failed 0.00%
+   page GET   avg    46  p95    57  max   282 ms
+   search     avg    33  p95    38  max   334 ms
+   sort       avg    42  p95    48  max   287 ms
+   next page  avg    41  p95    47  max   261 ms
+   login      avg   258  p95   276  max   294 ms
+lw /products 64 VU  requests 11156 (367/s)  logins 64  failed 0.00%
+   page GET   avg   201  p95   393  max   997 ms
+   search     avg   120  p95   262  max   867 ms
+   sort       avg   166  p95   349  max   934 ms
+   next page  avg   161  p95   317  max   888 ms
+   login      avg   638  p95   802  max   906 ms

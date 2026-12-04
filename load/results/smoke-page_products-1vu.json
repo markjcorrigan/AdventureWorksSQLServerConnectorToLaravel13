@@ -1,0 +1,1 @@
+{"target":"page_products","vus":1,"duration":"3s","requests":122,"rps":40.4,"avg_ms":24.2,"p50_ms":23.4,"p95_ms":32.6,"p99_ms":37.2,"max_ms":132.3,"failed_pct":0}

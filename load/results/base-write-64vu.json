@@ -1,0 +1,1 @@
+{"target":"write","vus":64,"duration":"15s","requests":15983,"rps":1064.6,"avg_ms":59.6,"p50_ms":51.2,"p95_ms":105.4,"p99_ms":329.2,"max_ms":834.2,"failed_pct":0}

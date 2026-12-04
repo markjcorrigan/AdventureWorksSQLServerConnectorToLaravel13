@@ -1,0 +1,1 @@
+{"target":"people_prefix","vus":64,"duration":"15s","requests":19064,"rps":1269.1,"avg_ms":48.1,"p50_ms":43.7,"p95_ms":92.4,"p99_ms":129.7,"max_ms":479.4,"failed_pct":0}

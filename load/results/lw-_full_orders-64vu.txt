@@ -1,0 +1,6 @@
+lw /full/orders 64 VU  requests 7208 (236/s)  logins 64  failed 0.00%
+   page GET   avg   261  p95   457  max  1223 ms
+   search     avg   400  p95   667  max  1256 ms
+   sort       avg   201  p95   357  max   755 ms
+   next page  avg   194  p95   334  max   787 ms
+   login      avg   715  p95  1010  max  1020 ms

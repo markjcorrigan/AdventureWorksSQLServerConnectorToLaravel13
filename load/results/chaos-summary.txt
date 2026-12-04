@@ -1,0 +1,2 @@
+health                   16 VU     714.5 rps  avg       22  p95     49.4  p99    220.3  max    281.6 ms  failed 0.43%
+health_retry             16 VU     703.8 rps  avg     22.4  p95    124.9  p99      217  max    348.3 ms  failed 0.03%

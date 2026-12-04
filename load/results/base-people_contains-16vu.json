@@ -1,0 +1,1 @@
+{"target":"people_contains","vus":16,"duration":"15s","requests":8770,"rps":583.8,"avg_ms":27.1,"p50_ms":24.5,"p95_ms":38.8,"p99_ms":49.1,"max_ms":90.1,"failed_pct":0}

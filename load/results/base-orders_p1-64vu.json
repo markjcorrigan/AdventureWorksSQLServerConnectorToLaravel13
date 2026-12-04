@@ -1,0 +1,1 @@
+{"target":"orders_p1","vus":64,"duration":"15s","requests":6380,"rps":422.5,"avg_ms":150.7,"p50_ms":149,"p95_ms":231.9,"p99_ms":287.5,"max_ms":405.2,"failed_pct":0}

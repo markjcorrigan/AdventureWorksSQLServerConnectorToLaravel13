@@ -1,0 +1,1 @@
+{"target":"sales_by_month","vus":64,"duration":"15s","requests":1133,"rps":73,"avg_ms":862.2,"p50_ms":899,"p95_ms":1183.4,"p99_ms":1327.4,"max_ms":1506.2,"failed_pct":0}

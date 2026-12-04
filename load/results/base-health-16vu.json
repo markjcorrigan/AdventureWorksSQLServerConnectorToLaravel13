@@ -1,0 +1,1 @@
+{"target":"health","vus":16,"duration":"15s","requests":17999,"rps":1199.3,"avg_ms":13.1,"p50_ms":12.9,"p95_ms":14.3,"p99_ms":16.5,"max_ms":51.9,"failed_pct":0}

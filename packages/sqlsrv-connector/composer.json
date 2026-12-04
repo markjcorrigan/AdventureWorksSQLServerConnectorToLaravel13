@@ -1,0 +1,33 @@
+{
+    "name": "lab/sqlsrv-connector",
+    "description": "SQL Server helpers for Laravel: retry on dropped connections, health check, stored procedures, safe LIKE search, tie-broken paging, query log, friendly error messages.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo": "*",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lab\\SqlsrvConnector\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lab\\SqlsrvConnector\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Lab\\SqlsrvConnector\\SqlsrvConnectorServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}

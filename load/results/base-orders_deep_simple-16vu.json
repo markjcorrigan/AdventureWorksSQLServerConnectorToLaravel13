@@ -1,0 +1,1 @@
+{"target":"orders_deep_simple","vus":16,"duration":"15s","requests":5614,"rps":373.6,"avg_ms":42.5,"p50_ms":40.1,"p95_ms":63.4,"p99_ms":77.8,"max_ms":117.9,"failed_pct":0}
