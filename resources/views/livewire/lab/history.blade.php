@@ -50,7 +50,7 @@
                             </td>
                             <td class="num">
                                 @if (isset($deltas[$r->id]))
-                                    <span style="color:{{ $deltas[$r->id] > 20 ? '#b42318' : ($deltas[$r->id] < -20 ? '#067647' : '#829ab1') }}">{{ $deltas[$r->id] > 0 ? '+' : '' }}{{ $deltas[$r->id] }}%</span>
+                                    <span style="color:{{ $deltas[$r->id] > 20 ? 'var(--err)' : ($deltas[$r->id] < -20 ? 'var(--good)' : 'var(--muted)') }}">{{ $deltas[$r->id] > 0 ? '+' : '' }}{{ $deltas[$r->id] }}%</span>
                                 @else
                                     -
                                 @endif
@@ -59,11 +59,11 @@
                             <td class="num">{{ $r->reads === null ? '-' : number_format($r->reads) }}</td>
                             <td>
                                 @if ($r->ok && ! $r->error)
-                                    <span class="pill" style="background:#d3f9d8">ok</span>
+                                    <span class="pill" style="background:var(--ok-pill)">ok</span>
                                 @elseif ($r->ok)
-                                    <span class="pill" title="{{ $r->error }}" style="background:#e3f9e5">failed as expected</span>
+                                    <span class="pill" title="{{ $r->error }}" style="background:var(--ok-bg)">failed as expected</span>
                                 @else
-                                    <span class="pill" title="{{ $r->error }}" style="background:#fdeceb">failed</span>
+                                    <span class="pill" title="{{ $r->error }}" style="background:var(--err-bg)">failed</span>
                                 @endif
                             </td>
                             <td><button wire:click="rerun('{{ $r->query_key }}')" title="Select this query and run it once">Re-run</button></td>

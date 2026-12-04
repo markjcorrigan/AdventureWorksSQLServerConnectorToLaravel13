@@ -55,7 +55,7 @@
                             <span class="dot" style="background:{{ $colors[$v['winner']] }}"></span>
                             <strong>{{ $v['winner'] === 'a' ? 'A' : 'B' }}</strong> uses {{ $v['ratio'] }}x less {{ $v['metric'] }} than {{ $v['winner'] === 'a' ? 'B' : 'A' }}.
                         @else
-                            <span class="dot" style="background:#bcccdc"></span>About the same {{ $v['metric'] }} (within 10%).
+                            <span class="dot" style="background:var(--input-border)"></span>About the same {{ $v['metric'] }} (within 10%).
                         @endif
                     </div>
                 @endforeach
@@ -83,7 +83,7 @@
                             <td>
                                 @if ($x !== null && $y !== null)
                                     @foreach (['a' => $x, 'b' => $y] as $s => $val)
-                                        <div style="height:9px;margin:2px 0;background:#f0f4f8;border-radius:3px;overflow:hidden"><div style="width:{{ max(1, $val / $max * 100) }}%;height:100%;background:{{ $colors[$s] }}"></div></div>
+                                        <div style="height:9px;margin:2px 0;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="width:{{ max(1, $val / $max * 100) }}%;height:100%;background:{{ $colors[$s] }}"></div></div>
                                     @endforeach
                                 @endif
                             </td>
@@ -96,7 +96,7 @@
                                 @if ($result[$s]['plan'])
                                     {{ implode(' > ', $result[$s]['plan']['ops']) }}<br>
                                     <span class="muted">cost {{ number_format($result[$s]['plan']['cost'], 4) }}</span>
-                                    @if ($result[$s]['plan']['scan'])<span class="pill" style="background:#ffe8cc">scan</span>@endif
+                                    @if ($result[$s]['plan']['scan'])<span class="pill" style="background:var(--warn-pill)">scan</span>@endif
                                 @else n/a @endif
                             </td>
                         @endforeach

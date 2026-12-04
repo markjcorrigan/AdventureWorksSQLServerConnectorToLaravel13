@@ -73,11 +73,11 @@
                 <thead><tr><th class="num">Session</th><th>Login</th><th>Database</th><th>Status</th><th class="num">Idle (s)</th><th>Client</th><th>Program</th><th>Connected</th><th class="num">CPU ms</th><th class="num">Reads</th></tr></thead>
                 <tbody>
                     @foreach ($rows as $r)
-                        <tr @style(['background:#eef4ff' => $r['session_id'] == $r['me']])>
+                        <tr @style(['background:var(--hl)' => $r['session_id'] == $r['me']])>
                             <td class="num">{{ $r['session_id'] }}{{ $r['session_id'] == $r['me'] ? ' (this page)' : '' }}</td>
                             <td>{{ $r['login_name'] }}</td>
                             <td>{{ $r['db'] }}</td>
-                            <td><span class="pill" @style(['background:#d3f9d8' => $r['status'] === 'running'])>{{ $r['status'] === 'sleeping' ? 'idle' : $r['status'] }}</span></td>
+                            <td><span class="pill" @style(['background:var(--ok-pill)' => $r['status'] === 'running'])>{{ $r['status'] === 'sleeping' ? 'idle' : $r['status'] }}</span></td>
                             <td class="num">{{ $r['status'] === 'sleeping' ? $r['idle_s'] : '-' }}</td>
                             <td>{{ $r['client_net_address'] }}</td>
                             <td>{{ \Illuminate\Support\Str::limit((string) $r['program_name'], 28) }}</td>

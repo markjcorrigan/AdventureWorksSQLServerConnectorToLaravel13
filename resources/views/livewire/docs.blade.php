@@ -2,15 +2,15 @@
     <style>
         .docs { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
         .docs-toc { position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow: auto; font-size: 13px; }
-        .docs-toc a { display: block; color: #334e68; text-decoration: none; padding: 2px 0; }
+        .docs-toc a { display: block; color: var(--text-2); text-decoration: none; padding: 2px 0; }
         .docs-toc a:hover { color: #2f6fed; }
-        .docs-toc a.l3 { padding-left: 14px; color: #627d98; font-size: 12px; }
+        .docs-toc a.l3 { padding-left: 14px; color: var(--muted); font-size: 12px; }
         .docs-body h1 { font-size: 24px; margin: 0 0 12px; }
-        .docs-body h2 { font-size: 19px; margin: 28px 0 8px; padding-top: 6px; border-top: 1px solid #d9e2ec; }
+        .docs-body h2 { font-size: 19px; margin: 28px 0 8px; padding-top: 6px; border-top: 1px solid var(--border); }
         .docs-body h3 { font-size: 15px; margin: 22px 0 6px; }
         .docs-body p, .docs-body li { max-width: 90ch; }
-        .docs-body code { background: #f0f4f8; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
-        .docs-body pre { background: #f0f4f8; padding: 10px; border-radius: 4px; overflow: auto; }
+        .docs-body code { background: var(--surface-2); padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+        .docs-body pre { background: var(--surface-2); padding: 10px; border-radius: 4px; overflow: auto; }
         .docs-body pre code { background: none; padding: 0; }
         .docs-body table { margin: 10px 0; display: block; overflow-x: auto; }
         .docs-body th, .docs-body td { vertical-align: top; }

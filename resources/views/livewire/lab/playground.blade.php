@@ -59,7 +59,7 @@
                                 <tr>
                                     <td style="white-space:nowrap;padding-left:{{ 10 + $o['depth'] * 18 }}px">
                                         @if ($o['depth'] > 0)<span class="muted">&#8627;</span> @endif
-                                        <strong @style(['color:#b54708' => str_contains($o['physical'], 'Scan') && $o['physical'] !== 'Constant Scan'])>{{ $o['physical'] }}</strong>
+                                        <strong @style(['color:var(--warn)' => str_contains($o['physical'], 'Scan') && $o['physical'] !== 'Constant Scan'])>{{ $o['physical'] }}</strong>
                                         @if ($o['logical'] !== $o['physical'])<span class="muted">({{ $o['logical'] }})</span>@endif
                                     </td>
                                     <td>{{ $o['object'] }}</td>
@@ -67,7 +67,7 @@
                                     <td class="num">{{ $o['actual_rows'] === null ? '-' : number_format($o['actual_rows']) }}</td>
                                     <td>
                                         <div style="display:flex;align-items:center;gap:6px">
-                                            <div style="flex:1;height:12px;background:#f0f4f8;border-radius:3px;overflow:hidden"><div style="width:{{ $o['pct'] }}%;height:100%;background:#2f6fed"></div></div>
+                                            <div style="flex:1;height:12px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="width:{{ $o['pct'] }}%;height:100%;background:#2f6fed"></div></div>
                                             <span style="width:44px;font-size:12px;text-align:right">{{ $o['pct'] }}%</span>
                                         </div>
                                     </td>
@@ -87,7 +87,7 @@
 
                 <details style="margin-top:10px">
                     <summary style="cursor:pointer">Raw plan XML (save as .sqlplan to open in SSMS)</summary>
-                    <pre style="white-space:pre-wrap;word-break:break-all;background:#f0f4f8;padding:10px;border-radius:4px;margin:8px 0 0;max-height:300px;overflow:auto">{{ $plan['xml'] }}</pre>
+                    <pre style="white-space:pre-wrap;word-break:break-all;background:var(--surface-2);padding:10px;border-radius:4px;margin:8px 0 0;max-height:300px;overflow:auto">{{ $plan['xml'] }}</pre>
                 </details>
             @endif
         </details>
@@ -98,7 +98,7 @@
             <summary style="cursor:pointer;font-weight:600">
                 Performance: {{ $result['label'] }}
                 @if ($result['error'])
-                    <span class="pill" style="background:{{ $result['expect_error'] ? '#e3f9e5' : '#fdeceb' }}">{{ $result['expect_error'] ? 'failed as expected' : 'failed' }}</span>
+                    <span class="pill" style="background:{{ $result['expect_error'] ? 'var(--ok-bg)' : 'var(--err-bg)' }}">{{ $result['expect_error'] ? 'failed as expected' : 'failed' }}</span>
                 @else
                     <span class="pill">{{ $result['median'] }} ms{{ $result['times'] > 1 ? ' median' : '' }}</span>
                 @endif
@@ -133,15 +133,15 @@
                     <label>Timing breakdown per run{{ $result['times'] > 1 ? ' (bars are runs 1 to '.$result['times'].')' : '' }}</label>
                     <div style="display:flex;gap:16px;font-size:12px;margin:2px 0 8px">
                         <span><span class="dot" style="background:#2f6fed"></span>SQL Server time</span>
-                        <span><span class="dot" style="background:#bcccdc"></span>Other: PHP, connect, binding, fetching rows, other sessions, waiting</span>
+                        <span><span class="dot" style="background:var(--input-border)"></span>Other: PHP, connect, binding, fetching rows, other sessions, waiting</span>
                     </div>
                     @foreach ($result['runs'] as $i => $run)
                         @php $other = max(0, $run['total'] - $run['sql']); @endphp
                         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px" title="Run {{ $i + 1 }}: {{ $run['total'] }} ms total, {{ $run['sql'] }} ms SQL, {{ round($other, 1) }} ms other">
                             <span class="muted" style="width:46px;font-size:12px">{{ $result['times'] > 1 ? 'Run '.($i + 1) : 'Run' }}</span>
-                            <div style="flex:1;display:flex;height:18px;background:#f0f4f8;border-radius:3px;overflow:hidden">
+                            <div style="flex:1;display:flex;height:18px;background:var(--surface-2);border-radius:3px;overflow:hidden">
                                 <div style="width:{{ $run['sql'] / $scale * 100 }}%;background:#2f6fed"></div>
-                                <div style="width:{{ $other / $scale * 100 }}%;background:#bcccdc"></div>
+                                <div style="width:{{ $other / $scale * 100 }}%;background:var(--input-border)"></div>
                             </div>
                             <span style="width:150px;font-size:12px">{{ $run['total'] }} ms <span class="muted">({{ $run['sql'] }} SQL)</span></span>
                         </div>
@@ -153,7 +153,7 @@
 
             <details style="margin-top:8px">
                 <summary style="cursor:pointer">SQL and bindings</summary>
-                <pre style="white-space:pre-wrap;background:#f0f4f8;padding:10px;border-radius:4px;margin:8px 0 0">{{ $result['sql'] }}@if ($result['bindings'])
+                <pre style="white-space:pre-wrap;background:var(--surface-2);padding:10px;border-radius:4px;margin:8px 0 0">{{ $result['sql'] }}@if ($result['bindings'])
 
 Bindings: {{ json_encode($result['bindings'], JSON_UNESCAPED_UNICODE) }}@endif</pre>
             </details>

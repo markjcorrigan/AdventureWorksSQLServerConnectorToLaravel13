@@ -39,7 +39,7 @@
                             <td>
                                 <details>
                                     <summary style="cursor:pointer">{{ \Illuminate\Support\Str::limit($r['sql'], 90) }}</summary>
-                                    <pre style="white-space:pre-wrap;background:#f0f4f8;padding:8px;border-radius:4px;margin:6px 0 0">{{ $r['sql'] }}@if ($r['bindings'] !== '[]')
+                                    <pre style="white-space:pre-wrap;background:var(--surface-2);padding:8px;border-radius:4px;margin:6px 0 0">{{ $r['sql'] }}@if ($r['bindings'] !== '[]')
 
 Bindings: {{ $r['bindings'] }}@endif</pre>
                                 </details>

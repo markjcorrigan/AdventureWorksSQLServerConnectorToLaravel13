@@ -45,7 +45,7 @@
                         </tr>
                         <tr><td colspan="7" style="padding-top:0">
                             <details><summary class="muted" style="cursor:pointer;font-size:12px">CREATE INDEX statement (for reading only; this page does not run it)</summary>
-                            <pre style="white-space:pre-wrap;background:#f0f4f8;padding:8px;border-radius:4px;margin:6px 0 0">{{ $s['create'] }}</pre></details>
+                            <pre style="white-space:pre-wrap;background:var(--surface-2);padding:8px;border-radius:4px;margin:6px 0 0">{{ $s['create'] }}</pre></details>
                         </td></tr>
                     @endforeach
                 </tbody>
@@ -58,7 +58,7 @@
 
     <h3 style="font-size:14px;margin:18px 0 4px">2. Try it: before and after on a 200,000 row table</h3>
     <p class="muted" style="margin:0 0 8px">Table <code>lab.IndexDemo</code> has no index on <code>customer_id</code>. The query below has to read every row. Measure it, create the index the advisor would suggest, measure again, then drop the index to reset. Only this lab table can be changed.</p>
-    <pre style="white-space:pre-wrap;background:#f0f4f8;padding:8px;border-radius:4px;margin:0 0 8px">{{ $demoSql }}   -- customer_id = 4242
+    <pre style="white-space:pre-wrap;background:var(--surface-2);padding:8px;border-radius:4px;margin:0 0 8px">{{ $demoSql }}   -- customer_id = 4242
 
 CREATE NONCLUSTERED INDEX IX_IndexDemo_customer ON lab.IndexDemo (customer_id) INCLUDE (status, amount)</pre>
     <div class="bar" style="margin:6px 0">
@@ -66,7 +66,7 @@ CREATE NONCLUSTERED INDEX IX_IndexDemo_customer ON lab.IndexDemo (customer_id) I
         <button wire:click="createIndex" wire:loading.attr="disabled" @disabled($indexExists)>2. Create the index</button>
         <button wire:click="measure" wire:loading.attr="disabled">3. Measure again</button>
         <button class="danger" wire:click="dropIndex" wire:loading.attr="disabled" @disabled(! $indexExists)>Drop the index</button>
-        <span class="pill" style="background:{{ $indexExists ? '#d3f9d8' : '#e4ebf2' }}">index {{ $indexExists ? 'exists' : 'not created' }}</span>
+        <span class="pill" style="background:{{ $indexExists ? 'var(--ok-pill)' : 'var(--border-soft)' }}">index {{ $indexExists ? 'exists' : 'not created' }}</span>
         <span wire:loading class="muted">working...</span>
     </div>
 
@@ -77,7 +77,7 @@ CREATE NONCLUSTERED INDEX IX_IndexDemo_customer ON lab.IndexDemo (customer_id) I
                 @foreach (array_reverse($history) as $h)
                     <tr>
                         <td>{{ $h['at'] }}</td>
-                        <td><span class="pill" style="background:{{ $h['state'] === 'with index' ? '#d3f9d8' : '#fdeceb' }}">{{ $h['state'] }}</span></td>
+                        <td><span class="pill" style="background:{{ $h['state'] === 'with index' ? 'var(--ok-pill)' : 'var(--err-bg)' }}">{{ $h['state'] }}</span></td>
                         <td>{{ $h['operator'] }}</td>
                         <td class="num">{{ $h['rows_read'] === null ? '-' : number_format($h['rows_read']) }}</td>
                         <td class="num"><strong>{{ number_format($h['reads']) }}</strong></td>
@@ -86,7 +86,7 @@ CREATE NONCLUSTERED INDEX IX_IndexDemo_customer ON lab.IndexDemo (customer_id) I
                     </tr>
                     @if ($h['missing'])
                         <tr><td colspan="7" style="padding-top:0"><span class="muted" style="font-size:12px">The plan itself asked for an index ({{ $h['missing']['impact'] }}% impact):</span>
-                            <pre style="white-space:pre-wrap;background:#fff7e6;padding:8px;border-radius:4px;margin:4px 0 0">{{ $h['missing']['create'] }}</pre></td></tr>
+                            <pre style="white-space:pre-wrap;background:var(--warn-bg);padding:8px;border-radius:4px;margin:4px 0 0">{{ $h['missing']['create'] }}</pre></td></tr>
                     @endif
                 @endforeach
             </tbody>

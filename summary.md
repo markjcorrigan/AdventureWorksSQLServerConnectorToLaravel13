@@ -365,3 +365,12 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 - Spreadsheet formula injection: cells that start with `=`, `+`, `-`, `@`, tab or CR get a leading apostrophe, unless they are real numbers (so `-12.50` stays a number).
 - Gotchas: SQL Server `LEN()` counts UTF-16 units, so an emoji counts as 2. A PHP backslash in a tool-written file was collapsed to one backslash and broke `fputcsv`; the escape argument is now `''` (none), which is also the RFC 4180 behaviour.
 - Tests: `tests/Feature/CsvExportTest.php` (7). Suite: 177 tests, 713 assertions, about 71 s. Pushed on request.
+
+### 2026-12-04: Dark mode toggle
+- Moon/sun button in the nav on every page, including the login page (`#theme-toggle`). The choice is saved in the browser (`localStorage` key `lab-theme`); with no saved choice the system setting is used and followed live. A script in `<head>` sets the theme before the page paints, so there is no flash.
+- The layout CSS now uses variables (`:root` light, `:root[data-theme="dark"]` dark, with `color-scheme` so form controls and scrollbars follow). All colours in the Livewire views were moved to the variables; only the accent blue, the compare-chart orange and the two connection dots stay literal.
+- Verified by rendering `/lab` in headless Edge in dark mode (screenshot looked right); the other pages were not looked at. Tests: `tests/Feature/ThemeToggleTest.php` (4) including guards that fail if a view adds a hard-coded light colour or uses an undefined variable. Suite: 181 tests, 733 assertions. Pushed on request.
+
+### 2026-12-04: Users used in load testing and the Spatie accounts (answer to Mark)
+- Load tests use virtual users (k6 VUs), not real accounts: 1, 16 and 64 concurrent VUs per step; the maximum was 64, which equals the 64 Apache threads. The Livewire journeys signed in as the `viewer` account once per VU (16 and 64 logins). The `/api/full/*` endpoints are unauthenticated by design.
+- App accounts (SQLite): Lab Owner (Super Admin, all checks pass), Lab Viewer (6 permissions), Lab Editor (12), Lab Admin (16).
