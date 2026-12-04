@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Lab;
 
+use App\Lab\CsvExport;
 use App\Lab\PlanViewer;
 use App\Lab\QueryCatalog;
 use App\Lab\QueryRunner;
@@ -101,6 +102,30 @@ class Playground extends Component
         }
         $this->rememberPlan($q, $this->plan);
         $this->dispatch('query-ran');
+    }
+
+    /**
+     * Download the full result of the query that is on screen as CSV. Plain selects are re-run and streamed
+     * row by row (up to CsvExport::MAX_ROWS); demos and writes export the rows already shown.
+     */
+    public function exportCsv(AdventureWorksConnector $connector)
+    {
+        abort_unless(auth()->user()?->can('lab.view'), 403);
+
+        $key = $this->result['key'] ?? null;
+        $q = $key ? (QueryCatalog::all()[$key] ?? null) : null;
+        if ($q === null || $this->result['error'] !== null) {
+            return null;
+        }
+        $name = 'query-lab-'.$key.'-'.now()->format('Ymd-His').'.csv';
+        $shown = $this->result['rows'];
+        $plain = ! isset($q['scenario']) && ! ($q['write'] ?? false);
+
+        return response()->streamDownload(function () use ($connector, $q, $plain, $shown) {
+            $out = fopen('php://output', 'w');
+            CsvExport::write($plain ? $connector->on($q['conn'])->connection()->cursor($q['sql'], $q['bindings'] ?? []) : $shown, $out);
+            fclose($out);
+        }, $name, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     /** Re-run request coming from the history panel. */

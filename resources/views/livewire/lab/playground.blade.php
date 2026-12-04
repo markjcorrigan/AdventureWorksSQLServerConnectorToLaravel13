@@ -160,7 +160,11 @@ Bindings: {{ json_encode($result['bindings'], JSON_UNESCAPED_UNICODE) }}@endif</
         </details>
 
         @unless ($result['error'])
-            <h2 style="font-size:16px;margin:16px 0 8px">Result: {{ $result['label'] }} <span class="muted">(showing {{ count($result['rows']) }} of {{ number_format($result['row_count']) }})</span></h2>
+            <h2 style="font-size:16px;margin:16px 0 8px">Result: {{ $result['label'] }} <span class="muted">(showing {{ count($result['rows']) }} of {{ number_format($result['row_count']) }})</span>
+                @if ($result['row_count'] > 0)
+                    <button wire:click="exportCsv" wire:loading.attr="disabled" style="margin-left:10px;font-size:13px" title="Downloads every row of this result as a CSV file (up to 100,000 rows)">Download CSV ({{ number_format(min($result['row_count'], \App\Lab\CsvExport::MAX_ROWS)) }} rows)</button>
+                @endif
+            </h2>
             @if ($result['rows'])
                 <div style="overflow:auto">
                     <table>

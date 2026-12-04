@@ -358,3 +358,10 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 - New page `/about` with an **About** link in the nav (`App\Livewire\Docs`, view `livewire/docs.blade.php`). It renders `summary.md` live as HTML (GitHub-flavoured Markdown: tables, code), with a sticky contents list built from the headings, the file's last-changed time, and links to the Query Lab and the GitHub repository. Edit `summary.md` and the page updates on reload.
 - Permission `docs.view` for every role (viewer, editor, admin, Super Admin), so permissions are now 16 (viewer 6, editor 12, admin 16). Guests go to the login page. Raw HTML and `javascript:` links in the Markdown are stripped. A test fails if the file ever contains the database or Super Admin password, because every signed-in user can read it.
 - Tests: `tests/Feature/DocsPageTest.php` (5); `PermissionsTest` counts updated. Pushed on request.
+
+### 2026-12-04: CSV export of query results
+- New **Download CSV (N rows)** button on the result table of the Query Lab (`Playground::exportCsv()`, `App\Lab\CsvExport`). It downloads the whole result, not just the 25 rows shown: plain selects are re-run and streamed row by row with a database cursor (capped at 100,000 rows); demos and rolled-back writes export the rows shown. File name `query-lab-<query>-<timestamp>.csv`. No button for empty or failed results. Needs `lab.view`, checked again inside the action.
+- Format: UTF-8 with BOM (Excel reads accents and emoji), CRLF line ends, RFC 4180 quoting, NULL as empty, dates with milliseconds.
+- Spreadsheet formula injection: cells that start with `=`, `+`, `-`, `@`, tab or CR get a leading apostrophe, unless they are real numbers (so `-12.50` stays a number).
+- Gotchas: SQL Server `LEN()` counts UTF-16 units, so an emoji counts as 2. A PHP backslash in a tool-written file was collapsed to one backslash and broke `fputcsv`; the escape argument is now `''` (none), which is also the RFC 4180 behaviour.
+- Tests: `tests/Feature/CsvExportTest.php` (7). Suite: 177 tests, 713 assertions, about 71 s. Pushed on request.
