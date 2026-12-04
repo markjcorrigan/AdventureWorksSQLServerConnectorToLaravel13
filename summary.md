@@ -346,3 +346,10 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 - Gotcha: Blade does not treat `@if` glued to a word (`failed@if`) as a directive, which leaves a stray `@endif` and a parse error.
 - Tests: `tests/Feature/QueryHistoryTest.php` (4). Suite: 160 tests, 651 assertions, about 63 s.
 - Pushed to GitHub on request.
+
+### 2026-12-04: Query comparison view on `/lab`
+- New collapsible "Compare two queries" panel (`App\Livewire\Lab\Compare`). Pick query A and B (or one of 7 ready-made pairs), runs each (5, 10 or 20): one warm-up each, then measured runs alternating A, B, A, B so machine noise hits both equally.
+- Shows median, fastest, p95, SQL time, logical reads, server CPU, rows and the estimated plan operators (scans flagged), relative-size bars, a plain-language verdict (winner and ratio per measure; under 10% is "about the same"; CPU under 16 ms is treated as equal because the server clock ticks in about 15 ms steps), and every run as small bars in measured order. Both sides are also written to the query history (label ends "(compare)").
+- Refactor: the one-run measurement moved out of `Playground` into `App\Lab\QueryRunner::once()`, shared by Playground and Compare. Multi-session demos and queries that fail on purpose are not offered.
+- Sample results (5 runs each): OFFSET 30,000 page 4.3 ms and 655 reads vs keyset 0.5 ms and 3 reads (218 times fewer reads); LIKE prefix 0.7 ms and 3 reads vs contains 9.6 ms and 105 reads; page of orders 14 ms and 686 reads vs COUNT(*) 2.8 ms and 57 reads; insert 1 row vs 1,000 rows 0.8 ms vs 12.8 ms.
+- Tests: `tests/Feature/QueryCompareTest.php` (5). Suite: 165 tests, 671 assertions, about 69 s. Pushed on request.
