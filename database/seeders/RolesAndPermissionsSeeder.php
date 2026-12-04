@@ -22,14 +22,14 @@ class RolesAndPermissionsSeeder extends Seeder
                 $all[] = "{$e}.{$a}";
             }
         }
-        array_push($all, 'orders.view', 'fullorders.view', 'lab.view', 'docs.view');
+        array_push($all, 'orders.view', 'fullorders.view', 'lab.view', 'docs.view', 'users.view', 'users.create', 'users.edit', 'users.delete');
         foreach ($all as $name) {
             Permission::findOrCreate($name, 'web');
         }
 
         // Query Lab runs raw demo queries (including rolled-back writes): admin and Super Admin only.
-        $views = array_values(array_filter($all, fn ($p) => str_ends_with($p, '.view') && $p !== 'lab.view'));
-        $edits = array_values(array_filter($all, fn ($p) => ! str_ends_with($p, '.delete') && $p !== 'lab.view'));
+        $views = array_values(array_filter($all, fn ($p) => str_ends_with($p, '.view') && $p !== 'lab.view' && ! str_starts_with($p, 'users.')));
+        $edits = array_values(array_filter($all, fn ($p) => ! str_ends_with($p, '.delete') && $p !== 'lab.view' && ! str_starts_with($p, 'users.')));
 
         Role::findOrCreate('viewer', 'web')->syncPermissions($views);
         Role::findOrCreate('editor', 'web')->syncPermissions($edits);

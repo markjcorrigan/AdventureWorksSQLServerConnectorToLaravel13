@@ -7,6 +7,7 @@ use App\Livewire\Docs;
 use App\Livewire\Full;
 use App\Livewire\Lab;
 use App\Livewire\Orders;
+use App\Livewire\Users;
 use App\Livewire\Products;
 use Illuminate\Support\Facades\Auth as AuthFacade;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/categories', Categories\Index::class)->middleware('can:categories.view');
     Route::get('/customers', Customers\Index::class)->middleware('can:customers.view');
     Route::get('/orders', Orders\Index::class)->middleware('can:orders.view');
+    Route::get('/users', Users\Index::class)->middleware('can:users.view');
     Route::get('/about', Docs::class)->middleware('can:docs.view');
     Route::get('/lab', Lab\Playground::class)->middleware('can:lab.view');
     Route::get('/full/orders', Full\Orders::class)->middleware('can:fullorders.view');

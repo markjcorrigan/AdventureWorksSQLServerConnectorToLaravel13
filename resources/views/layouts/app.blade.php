@@ -87,6 +87,7 @@
             @can('customers.view')<a href="/customers" @class(['active' => request()->is('customers*')])>Customers</a>@endcan
             @can('orders.view')<a href="/orders" @class(['active' => request()->is('orders')])>Orders</a>@endcan
             @can('fullorders.view')<a href="/full/orders" @class(['active' => request()->is('full/*')])>Orders (full DB)</a>@endcan
+            @can('users.view')<a href="/users" @class(['active' => request()->is('users')])>Users</a>@endcan
             @can('docs.view')<a href="/about" @class(['active' => request()->is('about')])>About</a>@endcan
             @can('lab.view')<a href="/lab" @class(['active' => request()->is('lab')])>Query Lab</a>@endcan
         @endauth

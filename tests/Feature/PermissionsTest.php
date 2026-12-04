@@ -43,11 +43,11 @@ class PermissionsTest extends AdventureWorksTestCase
     {
         $this->seed(RolesAndPermissionsSeeder::class);
         $this->seed(RolesAndPermissionsSeeder::class);
-        $this->assertSame(16, Permission::count());
+        $this->assertSame(20, Permission::count());
         $this->assertEqualsCanonicalizing(['Super Admin', 'admin', 'editor', 'viewer'], Role::pluck('name')->all());
         $this->assertSame(6, Role::findByName('viewer')->permissions()->count());
         $this->assertSame(12, Role::findByName('editor')->permissions()->count());
-        $this->assertSame(16, Role::findByName('admin')->permissions()->count());
+        $this->assertSame(20, Role::findByName('admin')->permissions()->count());
         $this->assertSame(0, Role::findByName('Super Admin')->permissions()->count(), 'Super Admin works through Gate::before, not a permission list');
     }
 

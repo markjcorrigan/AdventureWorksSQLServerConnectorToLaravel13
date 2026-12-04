@@ -374,3 +374,10 @@ Setup: private Apache on 127.0.0.1:8081 (64 threads, `scripts/httpd-lab.conf`), 
 ### 2026-12-04: Users used in load testing and the Spatie accounts (answer to Mark)
 - Load tests use virtual users (k6 VUs), not real accounts: 1, 16 and 64 concurrent VUs per step; the maximum was 64, which equals the 64 Apache threads. The Livewire journeys signed in as the `viewer` account once per VU (16 and 64 logins). The `/api/full/*` endpoints are unauthenticated by design.
 - App accounts (SQLite): Lab Owner (Super Admin, all checks pass), Lab Viewer (6 permissions), Lab Editor (12), Lab Admin (16).
+
+### 2026-12-04: User management page (`/users`)
+- New **Users** page and nav link (`App\Livewire\Users\Index`): searchable list (name, email, role badge, effective permissions, created), New user, Edit, Delete with confirmation, and a read-only "Roles and permissions" matrix (permissions x roles, Super Admin all ticked) that illustrates how Spatie grants access.
+- New permissions `users.view`, `users.create`, `users.edit`, `users.delete`: admin and Super Admin only (permissions now 20: viewer 6, editor 12, admin 20). Every action re-checks its permission on the server.
+- Guard rails: nobody edits or deletes their own account on this page (lockout); only a Super Admin can edit, delete or grant a Super Admin; the last Super Admin cannot be deleted (defence in depth: the self-delete rule already covers it). Passwords: minimum 8, confirmed, stored hashed (model cast), blank on edit keeps the old one, never shown. Email must be unique. Search escapes `%` and `_` (LIKE with `!` as escape character on SQLite).
+- Not done: other users' sessions are not invalidated when their role or password changes; there is no audit log.
+- Tests: `tests/Feature/UserManagementTest.php` (10); `PermissionsTest` counts updated. Suite: 191 tests, 785 assertions. Pushed on request.
